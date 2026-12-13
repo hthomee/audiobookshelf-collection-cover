@@ -69,7 +69,7 @@ PATCH_BRANCHES="feature/collection-cover feature/new-collection-button" BASE_REF
 git switch -c release/v2.38.0
 ```
 
-Then run lint and tests (`npm ci && npm run lint && npm test`) and build the image.
+Then run lint and tests (`npm ci && npm run lint && npm test`) and build the image. Since v2.39.0 one upstream upload test needs the nunicode SQLite extension: locally it is skipped unless `NUSQLITE3_PATH` points to `libnusqlite3` (releases of `mikiher/nunicode-sqlite`); with `CI` set it fails without it, so the release workflow downloads it first.
 
 Things to check for each release:
 

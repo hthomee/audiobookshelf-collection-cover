@@ -184,6 +184,16 @@ jobs:
         if: matrix.arch == 'amd64'
         run: npm run lint
 
+      # Since v2.39.0 one upstream upload test needs the nunicode SQLite extension and fails in CI
+      # without it. Same download as upstream's unit-test workflow (the Dockerfile uses the musl build).
+      - name: Install libnusqlite3
+        if: matrix.arch == 'amd64'
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/libnusqlite3.zip" "https://github.com/mikiher/nunicode-sqlite/releases/download/v1.2/libnusqlite3-linux-x64.zip"
+          unzip -o "$RUNNER_TEMP/libnusqlite3.zip" -d "$RUNNER_TEMP/nusqlite3"
+          test -f "$RUNNER_TEMP/nusqlite3/libnusqlite3.so"
+          echo "NUSQLITE3_PATH=$RUNNER_TEMP/nusqlite3/libnusqlite3.so" >> "$GITHUB_ENV"
+
       - name: Unit tests (incl. the patch tests)
         if: matrix.arch == 'amd64'
         run: npm test
